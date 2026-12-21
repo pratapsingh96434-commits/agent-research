@@ -15,9 +15,9 @@ import {
   X,
 } from 'lucide-react';
 
-const API_BASE =
-  import.meta.env.VITE_API_URL ||
-  `http://${window.location.hostname || '127.0.0.1'}:8000`;
+const API_BASE = (
+  import.meta.env.VITE_API_URL || 'https://agent-research-api-00ho.onrender.com'
+).replace(/\/+$/, '');
 
 export default function Workspace() {
   const navigate = useNavigate();
@@ -180,14 +180,14 @@ export default function Workspace() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#F1F4F4] py-10 px-6">
-      <div className="max-w-5xl mx-auto">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#F1F4F4] py-6 sm:py-10 px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto min-w-0">
         {/* Header & Search Box */}
-        <div className="bg-white border border-gray-200 rounded-lg p-8 shadow-sm mb-6">
+        <div className="bg-white border border-gray-200 rounded-lg p-5 sm:p-8 shadow-sm mb-6">
           <p className="text-xs font-bold tracking-widest uppercase text-teal-600 mb-2">
             RESEARCH WORKSPACE
           </p>
-          <h1 className="text-2xl font-bold text-gray-950 mb-2">
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-950 mb-2">
             Start a new autonomous research report
           </h1>
           <p className="text-sm text-gray-600 mb-6">
@@ -206,7 +206,7 @@ export default function Workspace() {
             <button
               type="submit"
               disabled={loading || !topic.trim()}
-              className="inline-flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white px-6 py-3 rounded-md text-sm font-semibold transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white px-6 py-3 rounded-md text-sm font-semibold transition cursor-pointer shrink-0 whitespace-nowrap"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               {loading ? 'Researching...' : 'Generate Report'}
@@ -216,7 +216,7 @@ export default function Workspace() {
           {error && (
             <div className="mt-4 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-md">
               <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{error}</span>
+              <span className="break-words">{error}</span>
             </div>
           )}
         </div>
@@ -225,7 +225,7 @@ export default function Workspace() {
         {(loading || report) && (
           <div className="grid md:grid-cols-3 gap-4 mb-6">
             {/* Planner */}
-            <div className={`bg-white border rounded-lg p-5 ${plannerStatus === 'running' ? 'border-teal-500 ring-1 ring-teal-500/30' : 'border-gray-200'}`}>
+            <div className={`bg-white border rounded-lg p-5 min-w-0 ${plannerStatus === 'running' ? 'border-teal-500 ring-1 ring-teal-500/30' : 'border-gray-200'}`}>
               <div className="flex items-center justify-between mb-2">
                 <span className="flex items-center gap-2 text-sm font-bold text-gray-900">
                   <Search className="w-4 h-4 text-teal-600" /> 1. Planner Agent
@@ -249,7 +249,7 @@ export default function Workspace() {
             </div>
 
             {/* Researcher */}
-            <div className={`bg-white border rounded-lg p-5 ${researcherStatus === 'running' ? 'border-teal-500 ring-1 ring-teal-500/30' : 'border-gray-200'}`}>
+            <div className={`bg-white border rounded-lg p-5 min-w-0 ${researcherStatus === 'running' ? 'border-teal-500 ring-1 ring-teal-500/30' : 'border-gray-200'}`}>
               <div className="flex items-center justify-between mb-2">
                 <span className="flex items-center gap-2 text-sm font-bold text-gray-900">
                   <Globe className="w-4 h-4 text-teal-600" /> 2. Researcher Agent
@@ -264,7 +264,7 @@ export default function Workspace() {
             </div>
 
             {/* Writer */}
-            <div className={`bg-white border rounded-lg p-5 ${writerStatus === 'running' ? 'border-teal-500 ring-1 ring-teal-500/30' : 'border-gray-200'}`}>
+            <div className={`bg-white border rounded-lg p-5 min-w-0 ${writerStatus === 'running' ? 'border-teal-500 ring-1 ring-teal-500/30' : 'border-gray-200'}`}>
               <div className="flex items-center justify-between mb-2">
                 <span className="flex items-center gap-2 text-sm font-bold text-gray-900">
                   <FileText className="w-4 h-4 text-teal-600" /> 3. Writer Agent
@@ -282,9 +282,9 @@ export default function Workspace() {
 
         {/* Final Generated Report */}
         {report && (
-          <div className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
-            <div className="flex items-center justify-between px-8 py-4 border-b border-gray-200 bg-gray-50">
-              <div className="flex items-center gap-3">
+          <div className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-gray-200 bg-gray-50">
+              <div className="flex flex-wrap items-center gap-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
                   Generated Research Report
                 </span>
@@ -296,21 +296,21 @@ export default function Workspace() {
               </div>
               <button
                 onClick={handleDownload}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white border border-gray-300 hover:border-teal-600 hover:text-teal-600 text-gray-700 px-3 py-1.5 rounded-md transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white border border-gray-300 hover:border-teal-600 hover:text-teal-600 text-gray-700 px-3 py-1.5 rounded-md transition cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5" /> Download .md
               </button>
             </div>
 
-            <div className="p-8 text-gray-800 leading-relaxed">
+            <div className="p-5 sm:p-8 text-gray-800 leading-relaxed overflow-x-auto">
               <ReactMarkdown
                 components={{
-                  h1: ({ ...props }) => <h1 className="text-2xl font-bold text-gray-950 mb-4 pb-2 border-b border-gray-200" {...props} />,
-                  h2: ({ ...props }) => <h2 className="text-lg font-bold text-gray-900 mt-6 mb-3" {...props} />,
-                  h3: ({ ...props }) => <h3 className="text-base font-semibold text-gray-900 mt-4 mb-2" {...props} />,
-                  p: ({ ...props }) => <p className="text-sm text-gray-700 mb-3 leading-relaxed" {...props} />,
+                  h1: ({ ...props }) => <h1 className="text-xl sm:text-2xl font-bold text-gray-950 mb-4 pb-2 border-b border-gray-200 break-words" {...props} />,
+                  h2: ({ ...props }) => <h2 className="text-lg font-bold text-gray-900 mt-6 mb-3 break-words" {...props} />,
+                  h3: ({ ...props }) => <h3 className="text-base font-semibold text-gray-900 mt-4 mb-2 break-words" {...props} />,
+                  p: ({ ...props }) => <p className="text-sm text-gray-700 mb-3 leading-relaxed break-words" {...props} />,
                   ul: ({ ...props }) => <ul className="list-disc pl-5 space-y-1.5 mb-4 text-sm text-gray-700" {...props} />,
-                  a: ({ ...props }) => <a className="text-teal-600 hover:underline font-medium" target="_blank" rel="noreferrer" {...props} />,
+                  a: ({ ...props }) => <a className="text-teal-600 hover:underline font-medium break-all" target="_blank" rel="noreferrer" {...props} />,
                 }}
               >
                 {report.content}
@@ -318,7 +318,7 @@ export default function Workspace() {
             </div>
 
             {report.sources && report.sources.length > 0 && (
-              <div className="px-8 py-5 bg-gray-50 border-t border-gray-200">
+              <div className="px-5 sm:px-8 py-5 bg-gray-50 border-t border-gray-200">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-gray-600 mb-3">
                   Verified Web Sources ({report.sources.length})
                 </h3>
@@ -329,7 +329,7 @@ export default function Workspace() {
                       href={src.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center justify-between gap-2 bg-white border border-gray-200 hover:border-teal-500 px-3 py-2 rounded text-xs text-gray-700 transition"
+                      className="flex items-center justify-between gap-2 bg-white border border-gray-200 hover:border-teal-500 px-3 py-2 rounded text-xs text-gray-700 transition min-w-0"
                     >
                       <span className="truncate font-medium">{src.title}</span>
                       <ExternalLink className="w-3.5 h-3.5 text-teal-600 shrink-0" />

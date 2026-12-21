@@ -13,19 +13,19 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900">
+    <div className="min-h-screen bg-white text-gray-900 overflow-x-hidden">
       {/* 50/50 Split-Screen Hero (ResearchGate Editorial Style) */}
       <section className="grid lg:grid-cols-2 min-h-[calc(100vh-4rem)]">
         {/* Left Panel: Soft Grey + Clean Typography */}
-        <div className="bg-[#F1F4F4] flex items-center justify-center px-8 py-16 lg:px-20">
-          <div className="max-w-lg">
+        <div className="bg-[#F1F4F4] flex items-center justify-center px-5 sm:px-8 py-12 sm:py-16 lg:px-20">
+          <div className="max-w-lg w-full">
             <p className="text-xs font-bold tracking-widest uppercase text-teal-600 mb-4">
               ABOUT AGENTRESEARCH
             </p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-gray-950 tracking-tight leading-[1.15] mb-6">
+            <h1 className="text-3xl sm:text-5xl font-bold text-gray-950 tracking-tight leading-[1.15] mb-6">
               We exist to empower researchers.
             </h1>
-            <p className="text-gray-600 text-base leading-relaxed mb-8">
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-8">
               Manual literature reviews and scattered browser tabs slow down discovery. Our autonomous 3-agent architecture—Planner, Live Web Researcher, and Technical Writer—collaborates in real time to turn any complex topic into a structured, cited research report in seconds.
             </p>
             <div className="flex flex-wrap items-center gap-4">
@@ -46,7 +46,7 @@ export default function Landing() {
         </div>
 
         {/* Right Panel: Full-Bleed Editorial Photo */}
-        <div className="relative min-h-[380px] lg:min-h-full bg-gray-200 overflow-hidden">
+        <div className="relative min-h-[260px] sm:min-h-[380px] lg:min-h-full bg-gray-200 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1400&q=85"
             alt="Researcher working in modern lab"
@@ -56,11 +56,11 @@ export default function Landing() {
       </section>
 
       {/* Editorial Text Section (ResearchGate Style Information Block) */}
-      <section className="max-w-4xl mx-auto px-6 py-24">
-        <h2 className="text-3xl sm:text-4xl font-serif font-bold text-gray-950 tracking-tight mb-8">
+      <section className="max-w-4xl mx-auto px-5 sm:px-6 py-16 sm:py-24">
+        <h2 className="text-2xl sm:text-4xl font-serif font-bold text-gray-950 tracking-tight mb-8">
           How we empower academic discovery.
         </h2>
-        
+
         <div className="space-y-6 text-gray-700 text-base sm:text-lg leading-relaxed font-normal">
           <p>
             It is researchers who create value for everyone who uses the AgentResearch platform. Our commitment to serving the academic and technical community informs every architectural and engineering decision we make.
@@ -75,18 +75,18 @@ export default function Landing() {
       </section>
 
       {/* Architecture Cards Section */}
-      <section id="how-it-works" className="max-w-7xl mx-auto px-6 pb-24 scroll-mt-16">
-        <div className="max-w-2xl mb-14">
+      <section id="how-it-works" className="max-w-7xl mx-auto px-5 sm:px-6 pb-20 sm:pb-24 scroll-mt-16">
+        <div className="max-w-2xl mb-12 sm:mb-14">
           <p className="text-xs font-bold tracking-widest uppercase text-teal-600 mb-2">
             MULTI-AGENT PIPELINE
           </p>
-          <h2 className="text-3xl font-bold text-gray-950 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-950 tracking-tight">
             Three specialized AI agents working in sequence.
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="border border-gray-200 rounded-lg p-8 hover:border-teal-500/60 transition">
+        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+          <div className="border border-gray-200 rounded-lg p-6 sm:p-8 hover:border-teal-500/60 transition">
             <div className="w-10 h-10 rounded-md bg-teal-50 text-teal-600 flex items-center justify-center mb-5">
               <Search className="w-5 h-5" />
             </div>
@@ -96,7 +96,7 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="border border-gray-200 rounded-lg p-8 hover:border-teal-500/60 transition">
+          <div className="border border-gray-200 rounded-lg p-6 sm:p-8 hover:border-teal-500/60 transition">
             <div className="w-10 h-10 rounded-md bg-teal-50 text-teal-600 flex items-center justify-center mb-5">
               <Globe className="w-5 h-5" />
             </div>
@@ -106,7 +106,7 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="border border-gray-200 rounded-lg p-8 hover:border-teal-500/60 transition">
+          <div className="border border-gray-200 rounded-lg p-6 sm:p-8 hover:border-teal-500/60 transition">
             <div className="w-10 h-10 rounded-md bg-teal-50 text-teal-600 flex items-center justify-center mb-5">
               <FileCheck2 className="w-5 h-5" />
             </div>

@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Lock, User, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
 
+const API_BASE = (
+  import.meta.env.VITE_API_URL || 'https://agent-research-api-00ho.onrender.com'
+).replace(/\/+$/, '');
+
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(true);
   const [name, setName] = useState('');
@@ -17,8 +21,8 @@ export default function Auth() {
     setLoading(true);
 
     const endpoint = isLogin
-      ? 'http://127.0.0.1:8000/api/auth/login'
-      : 'http://127.0.0.1:8000/api/auth/signup';
+      ? `${API_BASE}/api/auth/login`
+      : `${API_BASE}/api/auth/signup`;
 
     const payload = isLogin ? { email, password } : { name, email, password };
 
@@ -45,9 +49,9 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4.5rem)] bg-[#F8FAFA] flex items-center justify-center px-6 py-12">
+    <div className="min-h-[calc(100vh-4.5rem)] bg-[#F8FAFA] flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
       {/* Unique Left-Right Balanced Container with subtle border & shadow */}
-      <div className="w-full max-w-xl bg-white border border-gray-200/80 rounded-2xl shadow-xl shadow-gray-100 p-10 md:p-12 relative overflow-hidden">
+      <div className="w-full max-w-xl bg-white border border-gray-200/80 rounded-2xl shadow-xl shadow-gray-100 p-6 sm:p-10 md:p-12 relative overflow-hidden">
         {/* Decorative teal accent bar */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-600 via-teal-500 to-cyan-500"></div>
 
@@ -60,7 +64,7 @@ export default function Auth() {
               {isLogin ? 'SECURE RESEARCH PORTAL' : 'RESEARCHER REGISTRATION'}
             </span>
           </div>
-          <h1 className="text-3xl font-serif font-bold text-gray-950 tracking-tight mb-2">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-gray-950 tracking-tight mb-2">
             {isLogin ? 'Welcome back, Scholar.' : 'Initialize your research hub.'}
           </h1>
           <p className="text-sm text-gray-500 leading-relaxed">

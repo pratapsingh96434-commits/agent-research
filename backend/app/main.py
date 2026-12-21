@@ -11,10 +11,14 @@ app = FastAPI(title="Multi-Agent Research & Report Generator API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://agent-research-lyart.vercel.app",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ],
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+):5173",
+    allow_origin_regex=(
+        r"https://.*\.vercel\.app|"
+        r"http://(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+):5173"
+    ),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
